@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XCEL Mastery</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><i aria-hidden="true"></i> XCEL Mastery</div><button id="sound" type="button" aria-label="Practice sounds" aria-pressed="true">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound on</span></button></header>
+<main><p id="status" role="status"></p>
+<section id="home">
+<section class="hero">
+<div><p class="micro">Florida Life &amp; Health</p>
+<h1>Practice deck</h1><div id="stats"></div></div>
+<svg class="deck" viewBox="0 0 228 152" aria-hidden="true" fill="none">
+<rect x="48" y="25" width="142" height="98" rx="12" fill="#284FC7" transform="rotate(13 119 74)"/>
+<rect x="38" y="26" width="142" height="98" rx="12" fill="#ABC2FF" stroke="#819BF1" transform="rotate(3 109 75)"/>
+<g transform="rotate(-9 101 75)"><rect x="28" y="30" width="142" height="98" rx="12" fill="#fff" stroke="#BCC8EB"/>
+<path stroke="#DCE3F7" d="M29 56h140M29 72h140M29 88h140M29 104h140"/><path stroke="#ECBABA" d="M51 31v96"/>
+<path stroke="#2451D4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M79 77q9 5 19 19q19-30 52-50"/></g></svg>
+</section>
+<div class="tools"><nav aria-label="Choose practice set"><button id="unmastered">Learning</button><button id="due">Due</button><button id="all">All</button></nav>
+<button class="primary" id="start">Start quiz</button></div>
+<section class="library"><div class="row"><h2 id="setName">Learning</h2><input id="search" type="search" placeholder="Search this set" aria-label="Search this set"></div>
+<p id="hint"></p><div id="bank"></div></section>
+<footer><button id="connect">Reconnect XCEL</button><button id="export">Export</button><label>Import<input id="import" type="file" accept="application/json,.json"></label></footer>
+</section>
+<section id="practice" hidden><div class="row"><span class="micro" id="progress"></span><button id="exit">End quiz</button></div><progress id="meter" aria-label="Quiz progress" max="1" value="0"></progress>
+<h2 id="prompt" tabindex="-1"></h2><form id="answers" aria-labelledby="prompt"></form>
+<section id="feedback" aria-live="polite" hidden></section><div class="actions"><button class="primary" id="submit" form="answers">Check answer</button><button class="primary" id="next" hidden>Next question</button></div></section>
+<section id="summary" hidden><p class="micro">Quiz complete</p><h1 id="score" tabindex="-1"></h1><p id="summaryText"></p><div class="actions"><button class="primary" id="retry">Retry misses</button><button id="repeat">Repeat this set</button><button id="homeButton">Back to deck</button></div></section>
+</main><script type="module" src="dashboard.js"></script></body></html>
