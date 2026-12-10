@@ -43,12 +43,20 @@
     }
     panel.classList.toggle('pointer',pointer);
     panel.inert=!open;launcher.setAttribute('aria-expanded',String(open));
-    (open?close:launcher).focus({preventScroll:true});
+    // Focus the deck itself so quiz shortcuts (1–4, Enter) reach it.
+    if(open)frame.focus({preventScroll:true});else launcher.focus({preventScroll:true});
   }
   launcher.onclick=e=>toggle(panel.inert,e.detail>0);
   close.onclick=e=>toggle(false,e.detail>0);
   root.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);});
-  window.addEventListener('message',e=>{if(!frame || e.source!==frame.contentWindow)return;if(e.data==='mastery-ready'){clearTimeout(fallback);panel.querySelector('.notice')?.remove();}if(e.data==='minimize-deck')toggle(false);});
+  window.addEventListener('message',e=>{if(!frame || e.source!==frame.contentWindow)return;if(e.data==='mastery-ready'){clearTimeout(fallback);panel.querySelector('.notice')?.remove();if(!panel.inert)frame.focus({preventScroll:true});}if(e.data==='minimize-deck')toggle(false);});
+  // While the deck is open, send quiz keys pressed on the XCEL page to the deck instead.
+  window.addEventListener('keydown',e=>{
+    if(panel.inert||!frame||e.target===host||e.metaKey||e.ctrlKey||e.altKey||!/^([1-9]|Enter)$/.test(e.key))return;
+    if(e.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    frame.contentWindow.postMessage({type:'mastery-key',key:e.key,repeat:e.repeat},new URL(url).origin);
+  },true);
   chrome.runtime.onMessage.addListener(m=>{
     if(m.type!=='indicator')return;
     const good=['Saved','In bank'].includes(m.value),bad=['Check capture','Save failed'].includes(m.value);

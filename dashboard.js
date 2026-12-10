@@ -82,12 +82,17 @@ setInterval(()=>{if(!$('home').hidden)load().catch(e=>say(e.message,true));},500
 chrome.runtime.onMessage.addListener(m=>{if(m.type==='changed')load().catch(e=>say(e.message,true));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.parent!==window)parent.postMessage('minimize-deck','https://my.xcelsolutions.com');});
 // Quiz shortcuts: 1–9 picks a choice, Enter checks the answer, then Enter again moves on.
-document.addEventListener('keydown',e=>{
-  if($('practice').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+// Returns true when the key was used.
+function shortcut(key,repeat){
+  if($('practice').hidden)return false;
   const inputs=[...$('answers').querySelectorAll('input')];
-  if(/^[1-9]$/.test(e.key)){const input=inputs[e.key-1];if(!input||input.disabled)return;e.preventDefault();input.checked=true;input.focus({preventScroll:true});return;}
-  if(e.key!=='Enter')return;
-  e.preventDefault();if(e.repeat)return;
+  if(/^[1-9]$/.test(key)){const input=inputs[key-1];if(!input||input.disabled)return false;input.checked=true;input.focus({preventScroll:true});return true;}
+  if(key!=='Enter')return false;
+  if(repeat)return true;
   if(!$('next').hidden)$('next').click();
   else if(!answered&&inputs.some(i=>i.checked))$('answers').requestSubmit();
-});
+  return true;
+}
+document.addEventListener('keydown',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&shortcut(e.key,e.repeat))e.preventDefault();});
+// The XCEL page forwards these keys while the embedded deck is open but not focused.
+window.addEventListener('message',e=>{if(e.source===window.parent&&e.origin==='https://my.xcelsolutions.com'&&e.data?.type==='mastery-key')shortcut(e.data.key,e.data.repeat);});
