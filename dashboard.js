@@ -59,7 +59,7 @@ $('connect').onclick=()=>send({type:'connect'}).then(r=>say(r.count?'Reconnected
 function start(list){if(!list.length)return;queue=shuffle(list);index=0;missed=[];correct=0;sessionId=crypto.randomUUID();say('');view('practice');question();}
 function question(){
   window.scrollTo(0,0);$('prompt').focus({preventScroll:true});answered=false;const q=queue[index];$('progress').textContent=`QUESTION ${index+1} OF ${queue.length}`;$('meter').max=queue.length;$('meter').value=index;$('prompt').textContent=q.prompt;
-  $('answers').replaceChildren(...shuffle(q.choices).map((c,n)=>{const l=element('label',undefined,'choice');const input=element('input');input.type='radio';input.name='choice';input.value=c.id;input.required=true;l.append(input,element("b",String.fromCharCode(65+n)),element('span',c.text));return l;}));
+  $('answers').replaceChildren(...shuffle(q.choices).map((c,n)=>{const l=element('label',undefined,'choice');const input=element('input');input.type='radio';input.name='choice';input.value=c.id;input.required=true;l.append(input,element("b",String(n+1)),element('span',c.text));return l;}));
   $('feedback').hidden=true;$('submit').hidden=false;$('submit').disabled=false;$('next').hidden=true;$('next').textContent=index+1===queue.length?'See results':'Next question';
 }
 $('answers').addEventListener('submit',async e=>{
@@ -81,3 +81,13 @@ setInterval(()=>{if(!$('home').hidden)load().catch(e=>say(e.message,true));},500
 
 chrome.runtime.onMessage.addListener(m=>{if(m.type==='changed')load().catch(e=>say(e.message,true));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.parent!==window)parent.postMessage('minimize-deck','https://my.xcelsolutions.com');});
+// Quiz shortcuts: 1–9 picks a choice, Enter checks the answer, then Enter again moves on.
+document.addEventListener('keydown',e=>{
+  if($('practice').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  const inputs=[...$('answers').querySelectorAll('input')];
+  if(/^[1-9]$/.test(e.key)){const input=inputs[e.key-1];if(!input||input.disabled)return;e.preventDefault();input.checked=true;input.focus({preventScroll:true});return;}
+  if(e.key!=='Enter')return;
+  e.preventDefault();if(e.repeat)return;
+  if(!$('next').hidden)$('next').click();
+  else if(!answered&&inputs.some(i=>i.checked))$('answers').requestSubmit();
+});

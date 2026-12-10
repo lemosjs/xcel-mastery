@@ -21,6 +21,8 @@ When XCEL displays an incorrect answer on `my.xcelsolutions.com`, the extension 
 
 Choose **Learning**, **Due** or **All**, then **Start quiz**. Three correct answers in a row mark a question mastered. A miss resets the streak. Reviews return after 1, 2, 4, 8, 16 and then 30 days.
 
+Keyboard: press 1–4 to pick an answer, Enter to check it, then Enter again for the next question.
+
 Chimes play when you check a practice answer or view results. Switch sound off and back on to hear a preview. XCEL capture stays silent.
 
 If the embedded deck is blank, click **Full page** or use the toolbar icon. Capture depends on the graded multiple-choice layout and may need updates if XCEL changes it.
